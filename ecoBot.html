@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoBot | Proyecto de Robótica</title>
+
+<style>
+:root {
+    --verde: #00ff9c;
+    --verde2: #00b875;
+    --fondo: #07110f;
+    --panel: #101e1a;
+    --texto: #e8f5ee;
+    --gris: #a5b8ad;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: #081b14;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #174b36;
+}
+
+.logo {
+    color: var(--verde);
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: white;
+}
+
+header p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* MENU */
+
+nav {
+    background: #0b1914;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #173d2d;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #001b10;
+    background: var(--verde);
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(3,15,11,0.96),
+        rgba(3,15,11,0.60)
+    ),
+    url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.etiqueta {
+    color: var(--verde);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--verde);
+}
+
+.hero p {
+    color: #d1e3d8;
+    font-size: 18px;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: var(--verde);
+    color: #001b10;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 8%;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.subtitulo {
+    color: var(--verde);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.titulo {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.descripcion {
+    color: var(--gris);
+    font-size: 17px;
+    max-width: 850px;
+}
+
+/* TARJETAS */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #203d30;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--verde);
+    box-shadow: 0 10px 30px #00ff9c12;
+}
+
+.card h3 {
+    color: var(--verde);
+    margin: 15px 0;
+}
+
+.card p {
+    color: var(--gris);
+}
+
+.icono {
+    font-size: 40px;
+}
+
+/* IMAGENES */
+
+.imagen {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+/* EJEMPLOS */
+
+.ejemplos {
+    background: #0b1914;
+}
+
+.robot-card {
+    background: #101e1a;
+    border: 1px solid #244634;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.robot-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.robot-info {
+    padding: 22px;
+}
+
+.robot-info h3 {
+    color: var(--verde);
+    margin-bottom: 10px;
+}
+
+.robot-info p {
+    color: var(--gris);
+}
+
+/* PROCESO DE CREACION */
+
+.proceso {
+    border-left: 2px solid var(--verde2);
+    margin: 35px 0 0 12px;
+}
+
+.etapa {
+    position: relative;
+    padding: 0 0 35px 30px;
+}
+
+.etapa::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 8px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--verde);
+    box-shadow: 0 0 12px var(--verde);
+}
+
+.etapa h3 {
+    color: var(--verde);
+    margin-bottom: 8px;
+}
+
+/* COMPONENTES */
+
+.componente {
+    background: #0e2018;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #244634;
+}
+
+.componente h3 {
+    color: var(--verde);
+    margin-bottom: 10px;
+}
+
+.componente p {
+    color: var(--gris);
+}
+
+/* FUNCIONES */
+
+.funciones {
+    background:
+    linear-gradient(135deg, #0b1914, #07110f);
+}
+
+.funcion {
+    padding: 25px;
+    border-left: 3px solid var(--verde);
+    background: #101e1a;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.funcion h3 {
+    color: var(--verde);
+    margin-bottom: 8px;
+}
+
+/* GALERIA */
+
+.galeria {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #244634;
+    transition: 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.04);
+    border-color: var(--verde);
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    text-align: center;
+    background: #0c2017;
+    border-top: 1px solid #204a35;
+}
+
+.conclusion p {
+    max-width: 850px;
+    margin: auto;
+    color: var(--gris);
+    font-size: 17px;
+}
+
+/* PIE */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #030a07;
+    color: #789184;
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--verde);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 35px 6%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .titulo {
+        font-size: 28px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="logo">
+        ECO<span>BOT</span> ♻
+    </div>
+
+    <p>Proyecto de innovación y robótica ambiental</p>
+
+</header>
+
+<!-- NAVEGACION -->
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#ejemplos">Robots</a>
+    <a href="#creacion">Creación</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#programacion">Programación</a>
+    <a href="#galeria">Galería</a>
+</nav>
+
+<!-- PORTADA -->
+
+<div class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="etiqueta">
+            TECNOLOGÍA · AUTOMATIZACIÓN · MEDIO AMBIENTE
+        </div>
+
+        <h1>
+            EL FUTURO<br>
+            <span>ES LIMPIO</span>
+        </h1>
+
+        <p>
+        EcoBot es un proyecto de robótica que propone
+        una solución inteligente para la recolección
+        de residuos. Mediante sensores, motores y
+        programación, busca transformar la limpieza
+        ambiental en una actividad más tecnológica.
+        </p>
+
+        <a href="#creacion" class="btn">
+            Descubrir el proyecto →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- INTRODUCCION -->
+
+<section>
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            INTRODUCCIÓN
+        </div>
+
+        <h2 class="titulo">
+            Robótica al servicio del planeta
+        </h2>
+
+        <p class="descripcion">
+        La robótica permite crear máquinas capaces de
+        realizar tareas mediante sistemas mecánicos,
+        electrónicos y computacionales. Una de sus
+        aplicaciones es el desarrollo de robots que
+        ayudan a recoger, clasificar y transportar
+        residuos sólidos.
+        <br><br>
+        EcoBot plantea la construcción de un robot móvil
+        que pueda desplazarse por un espacio determinado,
+        detectar basura y almacenarla en un contenedor.
+        Este proyecto integra conocimientos de
+        programación, electrónica y diseño mecánico.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EJEMPLOS DE ROBOTS -->
+
+<section class="ejemplos" id="ejemplos">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            REFERENCIAS TECNOLÓGICAS
+        </div>
+
+        <h2 class="titulo">
+            Robots que inspiran a EcoBot
+        </h2>
+
+        <p class="descripcion">
+        Existen diferentes tipos de robots que realizan
+        tareas de movimiento, manipulación y clasificación.
+        Sus características sirven como referencia para
+        diseñar un robot recolector.
+        </p>
+
+        <div class="grid">
+
+            <div class="robot-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e"
+                alt="Robot humanoide">
+
+                <div class="robot-info">
+
+                    <h3>Robot humanoide</h3>
+
+                    <p>
+                    Está diseñado para imitar algunas
+                    capacidades humanas. Puede utilizarse
+                    como referencia para estudiar sensores,
+                    movimientos y sistemas de control.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="robot-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158"
+                alt="Robot industrial">
+
+                <div class="robot-info">
+
+                    <h3>Robot industrial</h3>
+
+                    <p>
+                    Utiliza mecanismos automatizados
+                    para manipular objetos, ensamblar
+                    piezas o realizar trabajos repetitivos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="robot-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                alt="Componentes electrónicos">
+
+                <div class="robot-info">
+
+                    <h3>Robot móvil</h3>
+
+                    <p>
+                    Se desplaza utilizando ruedas
+                    u otros mecanismos. Puede integrar
+                    sensores para evitar obstáculos
+                    y navegar por su entorno.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CREACION -->
+
+<section id="creacion">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            DESARROLLO DEL PROYECTO
+        </div>
+
+        <h2 class="titulo">
+            ¿Cómo fue creado EcoBot?
+        </h2>
+
+        <p class="descripcion">
+        El diseño de EcoBot se organiza en diferentes
+        etapas. Cada una permite resolver una parte
+        del problema y preparar el funcionamiento
+        del prototipo.
+        </p>
+
+        <div class="proceso">
+
+            <div class="etapa">
+
+                <h3>01. Identificación del problema</h3>
+
+                <p>
+                Se identificó la acumulación de basura
+                en espacios públicos como una situación
+                que requiere soluciones prácticas.
+                </p>
+
+            </div>
+
+            <div class="etapa">
+
+                <h3>02. Diseño de la idea</h3>
+
+                <p>
+                Se propuso crear un robot móvil con
+                un sistema frontal de recolección,
+                ruedas y un contenedor de almacenamiento.
+                </p>
+
+            </div>
+
+            <div class="etapa">
+
+                <h3>03. Selección de componentes</h3>
+
+                <p>
+                Se consideraron sensores de proximidad,
+                motores eléctricos, una tarjeta de
+                control y una fuente de alimentación.
+                </p>
+
+            </div>
+
+            <div class="etapa">
+
+                <h3>04. Construcción de la estructura</h3>
+
+                <p>
+                Se plantea fabricar una base resistente
+                que permita colocar los motores,
+                los sensores y el contenedor.
+                </p>
+
+            </div>
+
+            <div class="etapa">
+
+                <h3>05. Integración del sistema</h3>
+
+                <p>
+                Los componentes electrónicos se
+                conectan a la unidad de control
+                para coordinar el movimiento
+                y el mecanismo de recolección.
+                </p>
+
+            </div>
+
+            <div class="etapa">
+
+                <h3>06. Pruebas y mejoras</h3>
+
+                <p>
+                Se realizan pruebas de desplazamiento,
+                detección de obstáculos y recolección
+                para identificar posibles mejoras.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUNCIONES -->
+
+<section class="funciones" id="funciones">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            SISTEMA AUTOMATIZADO
+        </div>
+
+        <h2 class="titulo">
+            Funciones principales del robot
+        </h2>
+
+        <div class="funcion">
+
+            <h3>📡 Detección de residuos</h3>
+
+            <p>
+            Los sensores permiten reconocer objetos
+            cercanos. En una versión avanzada,
+            una cámara y un sistema de visión
+            artificial podrían identificar
+            diferentes tipos de basura.
+            </p>
+
+        </div>
+
+        <div class="funcion">
+
+            <h3>🛞 Desplazamiento autónomo</h3>
+
+            <p>
+            Los motores controlan las ruedas
+            para avanzar, retroceder y girar.
+            El sistema puede seguir una ruta
+            programada o explorar un área.
+            </p>
+
+        </div>
+
+        <div class="funcion">
+
+            <h3>🚧 Evitación de obstáculos</h3>
+
+            <p>
+            Cuando un sensor detecta un objeto
+            frente al robot, la unidad de control
+            puede detenerlo o cambiar su dirección
+            para evitar una colisión.
+            </p>
+
+        </div>
+
+        <div class="funcion">
+
+            <h3>🗑️ Recolección de basura</h3>
+
+            <p>
+            Un mecanismo frontal, como una pala
+            o una banda transportadora,
+            permite introducir residuos
+            en el contenedor.
+            </p>
+
+        </div>
+
+        <div class="funcion">
+
+            <h3>🔋 Supervisión de energía</h3>
+
+            <p>
+            Un sistema de monitoreo puede
+            controlar el nivel de batería
+            y detener el robot cuando
+            necesite recargarse.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMPONENTES -->
+
+<section id="componentes">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            ARQUITECTURA DEL PROTOTIPO
+        </div>
+
+        <h2 class="titulo">
+            Componentes del robot
+        </h2>
+
+        <p class="descripcion">
+        Cada componente cumple una función
+        específica para permitir que EcoBot
+        pueda desplazarse, detectar objetos
+        y recoger residuos.
+        </p>
+
+        <div class="grid">
+
+            <div class="componente">
+                <h3>🧠 Arduino o ESP32</h3>
+                <p>
+                Procesa las instrucciones y
+                controla los componentes
+                electrónicos del robot.
+                </p>
+            </div>
+
+            <div class="componente">
+                <h3>📡 Sensor ultrasónico</h3>
+                <p>
+                Mide la distancia hacia
+                los obstáculos mediante
+                ondas ultrasónicas.
+                </p>
+            </div>
+
+            <div class="componente">
+                <h3>⚙️ Motores DC</h3>
+                <p>
+                Proporcionan el movimiento
+                necesario para desplazar
+                el robot.
+                </p>
+            </div>
+
+            <div class="componente">
+                <h3>🔌 Driver de motores</h3>
+                <p>
+                Permite controlar el sentido
+                de giro y la velocidad
+                de los motores.
+                </p>
+            </div>
+
+            <div class="componente">
+                <h3>🗑️ Contenedor</h3>
+                <p>
+                Almacena los residuos
+                recolectados durante
+                el recorrido.
+                </p>
+            </div>
+
+            <div class="componente">
+                <h3>🔋 Batería</h3>
+                <p>
+                Suministra energía al
+                sistema electrónico
+                y a los motores.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROGRAMACION -->
+
+<section class="ejemplos" id="programacion">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            LÓGICA DEL SISTEMA
+        </div>
+
+        <h2 class="titulo">
+            ¿Cómo se programa?
+        </h2>
+
+        <p class="descripcion">
+        La programación establece las instrucciones
+        que debe seguir el robot. El controlador
+        recibe información de los sensores y
+        determina qué acción realizar.
+        </p>
+
+        <img class="imagen"
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+        alt="Electrónica y programación">
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="icono">1️⃣</div>
+
+                <h3>Leer sensores</h3>
+
+                <p>
+                El programa obtiene información
+                sobre la distancia de los
+                objetos cercanos.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icono">2️⃣</div>
+
+                <h3>Tomar decisiones</h3>
+
+                <p>
+                El controlador determina
+                si debe avanzar, detenerse,
+                girar o iniciar la recolección.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icono">3️⃣</div>
+
+                <h3>Ejecutar acciones</h3>
+
+                <p>
+                Los motores y el mecanismo
+                de recolección realizan
+                las instrucciones recibidas.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            REFERENCIAS VISUALES
+        </div>
+
+        <h2 class="titulo">
+            Galería de robótica
+        </h2>
+
+        <div class="galeria">
+
+            <img
+            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e"
+            alt="Robot tecnológico">
+
+            <img
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158"
+            alt="Automatización">
+
+            <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+            alt="Circuitos electrónicos">
+
+            <img
+            src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b"
+            alt="Reciclaje">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="conclusion">
+
+    <div class="contenedor">
+
+        <div class="subtitulo">
+            CONCLUSIÓN
+        </div>
+
+        <h2 class="titulo">
+            Tecnología para un futuro sostenible
+        </h2>
+
+        <p>
+        EcoBot demuestra cómo la robótica puede
+        relacionarse con el cuidado del medio ambiente.
+        A través del diseño de una estructura móvil,
+        la integración de sensores y la programación,
+        es posible plantear un sistema capaz de apoyar
+        la recolección de residuos.
+        <br><br>
+        El proyecto también permite desarrollar
+        conocimientos de electrónica, mecánica,
+        programación y trabajo colaborativo.
+        Su objetivo es demostrar que la innovación
+        tecnológica puede contribuir a resolver
+        problemas ambientales.
+        </p>
+
+        <a href
